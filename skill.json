@@ -1,0 +1,37 @@
+{
+  "name": "intelligent-search",
+  "description": "智能搜索 - 优先使用智谱，必要时使用jina.ai",
+  "version": "1.0.0",
+  "author": "OpenClaw User",
+  "main": "search.sh",
+  "commands": {
+    "search": {
+      "description": "智能搜索网络内容",
+      "usage": "search <搜索内容>",
+      "examples": [
+        "search 今天的北京天气",
+        "search AI最新资讯",
+        "search OpenClaw教程"
+      ]
+    }
+  },
+  "permissions": [
+    "network",
+    "mcp:zhipu-web-search"
+  ],
+  "environment": {
+    "ZHIPU_API_KEY": "df28f0721cb446de932329560efcf13a.NP2bUhACztpoODWh"
+  },
+  "triggers": [
+    {
+      "pattern": "^搜索\\s+",
+      "command": "search",
+      "extract": "full_match"
+    },
+    {
+      "pattern": "^查找\\s+",
+      "command": "search",
+      "extract": "full_match"
+    }
+  ]
+}
